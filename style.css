@@ -1,0 +1,153 @@
+/* Blog Preview Card - Yellow background  white card with offset black shadow */
+
+:root{
+--yellow: #f0cf4a; /* page bg */
+--badge-yellow: #f4d77a;
+--text-dark: #111;
+--muted: #6b6b6b;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html, body{
+height:100%;
+}
+
+body{
+font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+background: var(--yellow);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:40px;
+}
+
+/* wrapper to allow the offset "shadow" behind the white card */
+.wrap{
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* the black offset behind the card to mimic the photo */
+.wrap::after{
+content:"";
+position:absolute;
+width: 360px;
+height: 540px;
+right: -12px;
+bottom: -18px;
+background: #0b0b0b; /* strong offset */
+border-radius: 22px;
+z-index: 0;
+}
+
+/* main white card */
+.card{
+width: 360px;
+border-radius: 18px;
+background: #fff;
+overflow: hidden;
+box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+position: relative;
+z-index: 1;
+display:flex;
+flex-direction:column;
+}
+
+/* hero image at card top */
+.card__hero img{
+display:block;
+width:100%;
+height: 190px;
+object-fit: cover;
+}
+
+/* content */
+.card__body{
+padding: 18px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.meta-row{
+display:flex;
+gap:10px;
+align-items:center;
+font-size:0.85rem;
+color:var(--text-dark);
+}
+
+.badge{
+background: var(--badge-yellow);
+padding:6px 10px;
+border-radius:8px;
+font-weight:700;
+font-size:0.8rem;
+color: #111;
+}
+
+.date{
+color: var(--text-dark);
+opacity:0.9;
+font-size:0.85rem;
+}
+
+/* title */
+.title{
+font-size:1.25rem;
+line-height:1.15;
+color:var(--text-dark);
+margin-top:4px;
+font-weight:800;
+}
+
+/* description */
+.desc{
+color:var(--muted);
+font-size:0.95rem;
+line-height:1.45;
+margin-bottom:6px;
+}
+
+/* author row */
+.author{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:auto;
+}
+
+.avatar{
+width:36px;
+height:36px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #fff;
+box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+
+.author__name{
+font-weight:700;
+color:var(--text-dark);
+font-size:0.95rem;
+}
+
+/* small responsiveness */
+@media (max-width:420px){
+.wrap::after{
+width:300px;
+height:480px;
+right:-10px;
+bottom:-14px;
+}
+.card{
+width:300px;
+}
+}
